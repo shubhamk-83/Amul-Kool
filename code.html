@@ -1,0 +1,491 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Amul Animated — Scroll Experience</title>
+
+  <!-- Material Symbols -->
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+  <!-- Google Fonts for Plus Jakarta Sans, Work Sans and Syne -->
+  <link href="https://fonts.googleapis.com" rel="preconnect"/>
+  <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,200..800;1,200..800&family=Work+Sans:ital,wght@0,100..900;1,100..900&family=Syne:wght@400..800&display=swap" rel="stylesheet"/>
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+
+  <!-- Tailwind Config -->
+  <script id="tailwind-config">
+    tailwind.config = {
+        darkMode: "class",
+        theme: {
+            extend: {
+                "colors": {
+                    "on-tertiary-fixed": "#25181e",
+                    "surface-container-highest": "#e2e2e2",
+                    "tertiary-container": "#827077",
+                    "secondary-fixed": "#e0e0ff",
+                    "on-secondary": "#ffffff",
+                    "on-secondary-container": "#27308a",
+                    "on-tertiary": "#ffffff",
+                    "on-primary-container": "#fffbff",
+                    "outline-variant": "#e4bdc2",
+                    "error-container": "#ffdad6",
+                    "on-primary-fixed-variant": "#900038",
+                    "inverse-on-surface": "#f0f1f1",
+                    "on-tertiary-container": "#fffbff",
+                    "secondary": "#4c56af",
+                    "surface-dim": "#dadada",
+                    "surface-variant": "#e2e2e2",
+                    "primary-fixed-dim": "#ffb2be",
+                    "primary-container": "#e2165f",
+                    "secondary-container": "#959efd",
+                    "surface": "#f9f9f9",
+                    "primary": "#b80049",
+                    "tertiary-fixed-dim": "#d7c1c8",
+                    "secondary-fixed-dim": "#bdc2ff",
+                    "surface-container-high": "#e8e8e8",
+                    "on-primary-fixed": "#400014",
+                    "surface-bright": "#f9f9f9",
+                    "surface-container-lowest": "#ffffff",
+                    "on-tertiary-fixed-variant": "#524249",
+                    "on-secondary-fixed": "#000767",
+                    "on-primary": "#ffffff",
+                    "on-secondary-fixed-variant": "#343d96",
+                    "inverse-primary": "#ffb2be",
+                    "background": "#f9f9f9",
+                    "surface-tint": "#bc004b",
+                    "on-error-container": "#93000a",
+                    "primary-fixed": "#ffd9de",
+                    "outline": "#8f6f73",
+                    "tertiary": "#69575e",
+                    "on-error": "#ffffff",
+                    "on-background": "#1a1c1c",
+                    "surface-container-low": "#f3f3f3",
+                    "on-surface": "#1a1c1c",
+                    "tertiary-fixed": "#f4dce4",
+                    "inverse-surface": "#2f3131",
+                    "error": "#ba1a1a",
+                    "surface-container": "#eeeeee",
+                    "on-surface-variant": "#5b3f43"
+                },
+                "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+                },
+                "spacing": {
+                    "margin-mobile": "16px",
+                    "base": "8px",
+                    "gutter": "24px",
+                    "container-max": "1200px",
+                    "margin-desktop": "40px"
+                },
+                "fontFamily": {
+                    "headline-lg-mobile": ["Plus Jakarta Sans"],
+                    "headline-xl": ["Plus Jakarta Sans"],
+                    "body-sm": ["Work Sans"],
+                    "headline-lg": ["Plus Jakarta Sans"],
+                    "body-md": ["Work Sans"],
+                    "label-md": ["Work Sans"]
+                },
+                "fontSize": {
+                    "headline-lg-mobile": ["28px", { "lineHeight": "36px", "fontWeight": "700" }],
+                    "headline-xl": ["48px", { "lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                    "body-sm": ["14px", { "lineHeight": "20px", "fontWeight": "400" }],
+                    "headline-lg": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "700" }],
+                    "body-md": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+                    "label-md": ["12px", { "lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "600" }]
+                }
+            }
+        }
+    }
+  </script>
+
+  <style>
+    .material-symbols-outlined {
+        font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+    }
+    .material-symbols-outlined.fill {
+        font-variation-settings: 'FILL' 1;
+    }
+    
+    .font-display-custom {
+        font-family: 'Syne', sans-serif;
+    }
+    
+    /* Custom Utilities for Glassmorphism */
+    .glass-panel {
+        background: rgba(255, 255, 255, 0.7);
+        backdrop-filter: blur(20px);
+        -webkit-backdrop-filter: blur(20px);
+        border: 1px solid rgba(255, 255, 255, 0.4);
+    }
+    
+    .soft-shadow {
+        box-shadow: 0 10px 40px -10px rgba(233, 30, 99, 0.15);
+    }
+    
+    /* Gradient Background */
+    .hero-gradient {
+        background: linear-gradient(135deg, #ffd9de 0%, #e0e0ff 100%);
+    }
+  </style>
+
+  <!-- Main Stylesheet -->
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body class="overflow-x-hidden antialiased">
+
+  <!-- Top Glassmorphic Navigation Bar -->
+  <header class="fixed top-0 w-full z-50 transition-all duration-300 bg-transparent" id="main-header">
+    <div class="flex justify-between items-center max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop h-20">
+      <!-- Brand Logo -->
+      <a class="font-headline-xl text-2xl font-extrabold text-primary tracking-tight transition-all duration-300 hover:scale-105" href="#scroll-container" style="font-family: 'Plus Jakarta Sans', sans-serif;">
+        Amul Kool
+      </a>
+      
+      <!-- Navigation Links (Desktop) -->
+      <nav class="hidden md:flex gap-gutter items-center h-full">
+        <a class="font-headline-xl text-sm font-semibold text-on-surface-variant hover:text-primary transition-all duration-200 px-3 py-2 rounded-lg hover:bg-primary/5" href="#scroll-container" style="font-family: 'Plus Jakarta Sans', sans-serif;">Refreshment</a>
+        <a class="font-headline-xl text-sm font-semibold text-on-surface-variant hover:text-primary transition-all duration-200 px-3 py-2 rounded-lg hover:bg-primary/5" href="#flavor-explorer" style="font-family: 'Plus Jakarta Sans', sans-serif;">Features</a>
+        <a class="font-headline-xl text-sm font-semibold text-on-surface-variant hover:text-primary transition-all duration-200 px-3 py-2 rounded-lg hover:bg-primary/5" href="#legacy" style="font-family: 'Plus Jakarta Sans', sans-serif;">Ingredients</a>
+        <a class="font-headline-xl text-sm font-semibold text-on-surface-variant hover:text-primary transition-all duration-200 px-3 py-2 rounded-lg hover:bg-primary/5" href="#store-locator" style="font-family: 'Plus Jakarta Sans', sans-serif;">Shop Locator</a>
+      </nav>
+      
+      <!-- Trailing Action -->
+      <div class="flex items-center gap-4">
+        <button class="bg-primary text-on-primary px-6 py-2.5 rounded-full font-headline-xl text-sm font-bold hover:opacity-90 hover:scale-105 transition-all soft-shadow animate-pulse" style="font-family: 'Plus Jakarta Sans', sans-serif;">
+          Buy Now
+        </button>
+        <!-- Mobile Menu Toggle -->
+        <button class="md:hidden text-primary p-2 focus:outline-none" id="mobile-menu-btn">
+          <span class="material-symbols-outlined text-3xl select-none" id="mobile-menu-icon">menu</span>
+        </button>
+      </div>
+    </div>
+    
+    <!-- Mobile Menu Drawer (Hidden by default) -->
+    <div class="hidden md:hidden border-t border-outline-variant/20 bg-white/95 backdrop-blur-xl transition-all duration-300 shadow-lg" id="mobile-menu-drawer">
+      <div class="flex flex-col p-6 gap-4">
+        <a class="font-headline-xl text-base font-bold text-on-surface-variant hover:text-primary py-2 border-b border-outline-variant/10" href="#scroll-container" style="font-family: 'Plus Jakarta Sans', sans-serif;">Refreshment</a>
+        <a class="font-headline-xl text-base font-bold text-on-surface-variant hover:text-primary py-2 border-b border-outline-variant/10" href="#flavor-explorer" style="font-family: 'Plus Jakarta Sans', sans-serif;">Features</a>
+        <a class="font-headline-xl text-base font-bold text-on-surface-variant hover:text-primary py-2 border-b border-outline-variant/10" href="#legacy" style="font-family: 'Plus Jakarta Sans', sans-serif;">Ingredients</a>
+        <a class="font-headline-xl text-base font-bold text-on-surface-variant hover:text-primary py-2" href="#store-locator" style="font-family: 'Plus Jakarta Sans', sans-serif;">Shop Locator</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Scroll-Animation Container (Hero / Intro) -->
+  <main class="scroll-container" id="scroll-container">
+    <!-- Sticky Canvas Area -->
+    <div class="canvas-sticky" id="canvas-sticky">
+      <canvas id="animation-canvas"></canvas>
+      
+      <!-- Overlay Text Section -->
+      <div id="scroll-hero-text" class="absolute inset-0 flex flex-col items-center justify-center text-center px-4 pointer-events-none transition-opacity duration-200 z-10">
+        <h1 class="font-headline-xl text-5xl md:text-8xl font-extrabold tracking-tight text-primary mb-4" style="font-family: 'Plus Jakarta Sans', sans-serif;">
+          Amul Kool
+        </h1>
+        <p class="font-headline-xl text-lg md:text-3xl font-semibold tracking-widest text-on-surface-variant uppercase" style="font-family: 'Plus Jakarta Sans', sans-serif;">
+          The Taste of India
+        </p>
+      </div>
+    </div>
+  </main>
+
+  <!-- Flavor Profile Section (Bento Grid Style) -->
+  <section class="py-24 bg-surface-container-low" id="flavor-explorer">
+    <div class="max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop">
+      <div class="text-center max-w-2xl mx-auto mb-16">
+        <h2 class="font-headline-lg-mobile md:font-headline-lg text-headline-lg-mobile md:text-headline-lg text-on-background mb-4">
+          A Symphony of Notes
+        </h2>
+        <p class="font-body-md text-body-md text-on-surface-variant">
+          Every sip is crafted to deliver a multi-layered tasting experience, balancing floral delicacy with rich dairy heritage.
+        </p>
+      </div>
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <!-- Card 1: Rose -->
+        <div class="glass-panel p-8 rounded-2xl flex flex-col items-center text-center hover:scale-[1.02] transition-transform duration-300">
+          <div class="w-16 h-16 rounded-full bg-primary-container text-on-primary-container flex items-center justify-center mb-6 soft-shadow">
+            <span class="material-symbols-outlined text-3xl">local_florist</span>
+          </div>
+          <h3 class="font-headline-lg-mobile md:font-headline-lg text-[20px] font-bold text-on-background mb-3">Velvet Rose</h3>
+          <p class="font-body-sm text-body-sm text-on-surface-variant">
+            Extracted from premium rose petals, offering a delicate, aromatic sweetness that lingers on the palate.
+          </p>
+        </div>
+        <!-- Card 2: Cream -->
+        <div class="glass-panel p-8 rounded-2xl flex flex-col items-center text-center hover:scale-[1.02] transition-transform duration-300">
+          <div class="w-16 h-16 rounded-full bg-surface-container-high text-on-surface flex items-center justify-center mb-6 shadow-sm">
+            <span class="material-symbols-outlined text-3xl">water_drop</span>
+          </div>
+          <h3 class="font-headline-lg-mobile md:font-headline-lg text-[20px] font-bold text-on-background mb-3">Rich Cream</h3>
+          <p class="font-body-sm text-body-sm text-on-surface-variant">
+            Blended with signature pure milk, providing a luxurious, smooth texture that coats the mouth perfectly.
+          </p>
+        </div>
+        <!-- Card 3: Freshness -->
+        <div class="glass-panel p-8 rounded-2xl flex flex-col items-center text-center hover:scale-[1.02] transition-transform duration-300">
+          <div class="w-16 h-16 rounded-full bg-secondary-container text-on-secondary-container flex items-center justify-center mb-6 soft-shadow">
+            <span class="material-symbols-outlined text-3xl">ac_unit</span>
+          </div>
+          <h3 class="font-headline-lg-mobile md:font-headline-lg text-[20px] font-bold text-on-background mb-3">Chilled Freshness</h3>
+          <p class="font-body-sm text-body-sm text-on-surface-variant">
+            Designed to be served ice-cold, delivering an immediate burst of revitalization on warm days.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Legacy of Purity Section (Asymmetric Layout) -->
+  <section class="py-24 bg-surface" id="legacy">
+    <div class="max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop">
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
+        <!-- Text Content -->
+        <div class="order-2 lg:order-1 flex flex-col gap-6">
+          <div class="inline-flex items-center gap-2 text-secondary font-label-md text-label-md">
+            <span class="material-symbols-outlined text-lg">verified</span>
+            Trusted Since 1946
+          </div>
+          <h2 class="font-headline-xl text-headline-lg-mobile md:text-headline-lg text-on-background">
+            Legacy of <span class="text-secondary">Purity</span>
+          </h2>
+          <div class="w-12 h-1 bg-primary rounded-full"></div>
+          <p class="font-body-md text-body-md text-on-surface-variant">
+            For decades, Amul has been synonymous with uncompromised dairy quality. The Kool range is a testament to this enduring legacy—merging traditional purity with contemporary flavor profiles.
+          </p>
+          <p class="font-body-md text-body-md text-on-surface-variant">
+            Every bottle of Amul Kool Rose is crafted in state-of-the-art facilities, ensuring that the natural goodness of milk and the vibrant essence of rose are preserved flawlessly from farm to fridge.
+          </p>
+          <div class="mt-4 flex items-center gap-4">
+            <div class="flex -space-x-4">
+              <!-- Decorative purely CSS circles indicating community/trust -->
+              <div class="w-10 h-10 rounded-full border-2 border-surface bg-primary-container flex items-center justify-center text-xs text-on-primary-container">1M+</div>
+              <div class="w-10 h-10 rounded-full border-2 border-surface bg-secondary-container flex items-center justify-center">
+                <span class="material-symbols-outlined text-sm text-on-secondary-container">thumb_up</span>
+              </div>
+              <div class="w-10 h-10 rounded-full border-2 border-surface bg-tertiary-container flex items-center justify-center">
+                <span class="material-symbols-outlined text-sm text-on-tertiary-container">favorite</span>
+              </div>
+            </div>
+            <span class="font-label-md text-label-md text-on-surface-variant">Trusted by millions</span>
+          </div>
+        </div>
+        <!-- Image/Visual Anchor -->
+        <div class="order-1 lg:order-2 relative">
+          <div class="absolute inset-0 bg-gradient-to-tr from-secondary/20 to-primary/10 rounded-3xl transform rotate-6 scale-105 -z-10"></div>
+          <div class="rounded-3xl overflow-hidden glass-panel aspect-square flex items-center justify-center bg-surface-container-highest relative">
+            <!-- Placeholder for a high-quality lifestyle or dairy image -->
+            <img alt="A beautifully composed flatlay showcasing fresh milk in a classic glass bottle next to scattered, vibrant pink rose petals on a pristine white marble surface. The lighting is soft and natural, emphasizing the creamy texture of the milk and the delicate structure of the petals. The scene evokes a sense of purity, freshness, and premium artisanal quality, fitting perfectly with a high-end dairy brand aesthetic." class="w-full h-full object-cover mix-blend-overlay opacity-80" data-alt="A beautifully composed flatlay showcasing fresh milk in a classic glass bottle next to scattered, vibrant pink rose petals on a pristine white marble surface. The lighting is soft and natural, emphasizing the creamy texture of the milk and the delicate structure of the petals. The scene evokes a sense of purity, freshness, and premium artisanal quality, fitting perfectly with a high-end dairy brand aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAzgl9ertaj94_ivJ8kogHLBTgXp-mhHVpSc62XWm4YLV9QzOzkqFVAEYJdViN3Fk6Q6gGhtDMzLlsXBC8wYbl425UEfcMNPybg3uhn5gk3OtqNQWuZxQlqdlHFkga17FxOF8RnwKwNQPj0IE9jZvauU4FX686UMHSzTlfnX09x24t0Z1wBOV5IOFobYQuVPftwzMpfDErBKRs7aMRRHJ5b6UIy_PH18DjFAWCvKrDoLnmfNxLYLztgTUo3QMVUNeR5pGrvW3wQ9_s"/>
+            <div class="absolute inset-0 bg-secondary/10 backdrop-blur-[2px]"></div>
+            <!-- Central Icon Overlay -->
+            <div class="absolute bg-white/80 backdrop-blur-md p-6 rounded-full shadow-xl">
+              <span class="material-symbols-outlined text-5xl text-primary">diversity_1</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Find Amul Kool Near You Section (Store Locator) -->
+  <section class="py-24 bg-surface-container-low border-t border-outline-variant/30" id="store-locator">
+    <div class="max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop">
+      <div class="text-center max-w-2xl mx-auto mb-16">
+        <h2 class="font-headline-lg-mobile md:font-headline-lg text-headline-lg-mobile md:text-headline-lg text-on-background mb-4">
+          Find Amul Kool Near You
+        </h2>
+        <p class="font-body-md text-body-md text-on-surface-variant">
+          Locate your nearest retailer or Amul Parlour to grab a chilled bottle of refreshment.
+        </p>
+      </div>
+      <div class="max-w-3xl mx-auto mb-12">
+        <div class="flex flex-col md:flex-row gap-4 p-2 bg-white rounded-xl shadow-sm border border-outline-variant/30">
+          <div class="flex-1 flex items-center px-4 gap-2">
+            <span class="material-symbols-outlined text-primary">location_on</span>
+            <input class="w-full border-none focus:ring-0 text-body-md outline-none bg-transparent" placeholder="Enter pincode or city..." type="text"/>
+          </div>
+          <div class="flex items-center gap-4">
+            <button class="text-primary font-label-md text-label-md hover:underline flex items-center gap-1">
+              <span class="material-symbols-outlined text-sm">my_location</span>
+              Use My Location
+            </button>
+            <button class="bg-primary text-on-primary px-8 py-3 rounded-lg font-label-md text-label-md hover:opacity-90 transition-all soft-shadow">
+              Search
+            </button>
+          </div>
+        </div>
+      </div>
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+        <div class="lg:col-span-5 flex flex-col gap-4">
+          <div class="bg-white p-5 rounded-xl border border-outline-variant/20 shadow-sm hover:border-primary/30 transition-colors cursor-pointer group">
+            <div class="flex justify-between items-start mb-2">
+              <h4 class="font-bold text-on-background group-hover:text-primary transition-colors">Amul Preferred Outlet</h4>
+              <span class="text-[10px] uppercase tracking-wider px-2 py-0.5 rounded-full bg-green-100 text-green-700 font-bold">Open Now</span>
+            </div>
+            <p class="text-body-sm text-on-surface-variant mb-3">Shop No. 12, Garden View Complex, Satellite, Ahmedabad</p>
+            <div class="flex items-center gap-4 text-xs text-on-surface-variant">
+              <span class="flex items-center gap-1"><span class="material-symbols-outlined text-sm">near_me</span> 0.8 km</span>
+              <span class="flex items-center gap-1"><span class="material-symbols-outlined text-sm">call</span> 079 267XXXX</span>
+            </div>
+          </div>
+          <div class="bg-white p-5 rounded-xl border border-outline-variant/20 shadow-sm hover:border-primary/30 transition-colors cursor-pointer group">
+            <div class="flex justify-between items-start mb-2">
+              <h4 class="font-bold text-on-background group-hover:text-primary transition-colors">Amul Parlour - Anand</h4>
+              <span class="text-[10px] uppercase tracking-wider px-2 py-0.5 rounded-full bg-green-100 text-green-700 font-bold">Open Now</span>
+            </div>
+            <p class="text-body-sm text-on-surface-variant mb-3">Main Market Road, Near Town Hall, Anand, Gujarat</p>
+            <div class="flex items-center gap-4 text-xs text-on-surface-variant">
+              <span class="flex items-center gap-1"><span class="material-symbols-outlined text-sm">near_me</span> 2.1 km</span>
+              <span class="flex items-center gap-1"><span class="material-symbols-outlined text-sm">call</span> 02692 2XXXX</span>
+            </div>
+          </div>
+          <div class="bg-white p-5 rounded-xl border border-outline-variant/20 shadow-sm hover:border-primary/30 transition-colors cursor-pointer group">
+            <div class="flex justify-between items-start mb-2">
+              <h4 class="font-bold text-on-background group-hover:text-primary transition-colors">Fresh Mart Retail</h4>
+              <span class="text-[10px] uppercase tracking-wider px-2 py-0.5 rounded-full bg-green-100 text-green-700 font-bold">Open Now</span>
+            </div>
+            <p class="text-body-sm text-on-surface-variant mb-3">Commercial Hub, Bandra West, Mumbai</p>
+            <div class="flex items-center gap-4 text-xs text-on-surface-variant">
+              <span class="flex items-center gap-1"><span class="material-symbols-outlined text-sm">near_me</span> 3.5 km</span>
+              <span class="flex items-center gap-1"><span class="material-symbols-outlined text-sm">call</span> 022 264XXXX</span>
+            </div>
+          </div>
+        </div>
+        <div class="lg:col-span-7 h-[400px] lg:h-[500px] w-full bg-surface-variant rounded-2xl relative overflow-hidden shadow-inner">
+          <div class="absolute inset-0 bg-[url('https://www.google.com/maps/vt/pb=!1m4!1m3!1i12!2i2848!3i1856!2m3!1e0!2sm!3i605151590!3m8!2sen!3sus!5e1105!12m4!1e68!2m2!1sset!2sRoadmap!4e0!5m1!5f2!23i1301875')] bg-cover opacity-60 grayscale-[40%]"></div>
+          <div class="absolute inset-0 flex items-center justify-center">
+            <div class="relative">
+              <span class="material-symbols-outlined text-primary text-5xl fill drop-shadow-lg">location_on</span>
+              <div class="absolute bottom-0 left-1/2 -translate-x-1/2 w-4 h-1 bg-black/20 blur-[2px] rounded-full"></div>
+            </div>
+          </div>
+          <div class="absolute bottom-4 left-4 bg-white/90 backdrop-blur-sm p-3 rounded-lg border border-outline-variant/30 text-xs font-label-md">
+            Interact with map to explore all locations
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Get in Touch Section (Contact Us) -->
+  <section class="py-24 bg-surface" id="contact-us">
+    <div class="max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop">
+      <div class="text-center max-w-2xl mx-auto mb-16">
+        <h2 class="font-headline-lg-mobile md:font-headline-lg text-headline-lg-mobile md:text-headline-lg text-on-background mb-4">
+          Get in Touch
+        </h2>
+        <p class="font-body-md text-body-md text-on-surface-variant">
+          Have questions or feedback? We'd love to hear from you.
+        </p>
+      </div>
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-16">
+        <div class="bg-white p-8 rounded-2xl border border-outline-variant/20 shadow-sm">
+          <form class="space-y-6">
+            <div>
+              <label class="block font-label-md text-label-md text-on-surface mb-2">Full Name</label>
+              <input class="w-full px-4 py-3 rounded-lg border border-outline-variant/30 focus:border-primary focus:ring-1 focus:ring-primary outline-none transition-all" placeholder="Your name" type="text"/>
+            </div>
+            <div>
+              <label class="block font-label-md text-label-md text-on-surface mb-2">Email Address</label>
+              <input class="w-full px-4 py-3 rounded-lg border border-outline-variant/30 focus:border-primary focus:ring-1 focus:ring-primary outline-none transition-all" placeholder="your@email.com" type="email"/>
+            </div>
+            <div>
+              <label class="block font-label-md text-label-md text-on-surface mb-2">Subject</label>
+              <select class="w-full px-4 py-3 rounded-lg border border-outline-variant/30 focus:border-primary focus:ring-1 focus:ring-primary outline-none transition-all">
+                <option>Feedback</option>
+                <option>Inquiry</option>
+                <option>Support</option>
+              </select>
+            </div>
+            <div>
+              <label class="block font-label-md text-label-md text-on-surface mb-2">Message</label>
+              <textarea class="w-full px-4 py-3 rounded-lg border border-outline-variant/30 focus:border-primary focus:ring-1 focus:ring-primary outline-none transition-all" placeholder="How can we help?" rows="4"></textarea>
+            </div>
+            <button class="w-full bg-primary text-on-primary py-4 rounded-full font-label-md text-label-md hover:opacity-90 transition-all soft-shadow" type="submit">
+              Send Message
+            </button>
+          </form>
+        </div>
+        <div class="flex flex-col gap-10 justify-center">
+          <div>
+            <h3 class="font-headline-lg text-[24px] text-on-background mb-6">Contact Information</h3>
+            <div class="space-y-6">
+              <div class="flex items-start gap-4">
+                <div class="w-10 h-10 rounded-full bg-primary/10 flex items-center justify-center text-primary">
+                  <span class="material-symbols-outlined">call</span>
+                </div>
+                <div>
+                  <p class="font-label-md text-on-surface">Customer Care</p>
+                  <p class="font-body-md text-on-surface-variant">1800 258 3333</p>
+                </div>
+              </div>
+              <div class="flex items-start gap-4">
+                <div class="w-10 h-10 rounded-full bg-primary/10 flex items-center justify-center text-primary">
+                  <span class="material-symbols-outlined">mail</span>
+                </div>
+                <div>
+                  <p class="font-label-md text-on-surface">Email Us</p>
+                  <p class="font-body-md text-on-surface-variant">customercare@amul.coop</p>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div>
+            <h3 class="font-label-md text-on-surface mb-4 uppercase tracking-widest">Follow Us</h3>
+            <div class="flex gap-4">
+              <a class="w-12 h-12 rounded-full border border-outline-variant/30 flex items-center justify-center text-on-surface-variant hover:text-primary hover:border-primary transition-all" href="#">
+                <span class="material-symbols-outlined">camera</span>
+              </a>
+              <a class="w-12 h-12 rounded-full border border-outline-variant/30 flex items-center justify-center text-on-surface-variant hover:text-primary hover:border-primary transition-all" href="#">
+                <span class="material-symbols-outlined">facebook</span>
+              </a>
+              <a class="w-12 h-12 rounded-full border border-outline-variant/30 flex items-center justify-center text-on-surface-variant hover:text-primary hover:border-primary transition-all" href="#">
+                <span class="material-symbols-outlined">share</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="w-full py-12 bg-surface-container-low dark:bg-surface-container-lowest border-t border-outline-variant flat no shadows mt-12">
+    <div class="grid grid-cols-1 md:grid-cols-4 gap-gutter max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop">
+      <!-- Brand Column -->
+      <div class="col-span-1 md:col-span-1 flex flex-col gap-4">
+        <span class="font-headline-lg-mobile md:font-headline-lg text-headline-lg-mobile md:text-headline-lg font-bold text-secondary dark:text-secondary-fixed">
+          Amul Kool
+        </span>
+        <p class="font-body-sm text-body-sm text-on-surface-variant">
+          © 2024 Amul. Real Milk, Real Refreshment.
+        </p>
+      </div>
+      <!-- Links Column -->
+      <div class="col-span-1 md:col-span-3 flex flex-wrap gap-x-8 gap-y-4 md:justify-end items-center">
+        <a class="font-body-sm text-body-sm text-on-surface-variant dark:text-surface-variant hover:text-primary dark:hover:text-primary-fixed-dim transition-colors hover:underline" href="#">
+          Privacy Policy
+        </a>
+        <a class="font-body-sm text-body-sm text-on-surface-variant dark:text-surface-variant hover:text-primary dark:hover:text-primary-fixed-dim transition-colors hover:underline" href="#">
+          Terms of Service
+        </a>
+        <a class="font-body-sm text-body-sm text-on-surface-variant dark:text-surface-variant hover:text-primary dark:hover:text-primary-fixed-dim transition-colors hover:underline" href="#">
+          Contact Us
+        </a>
+        <a class="font-body-sm text-body-sm text-on-surface-variant dark:text-surface-variant hover:text-primary dark:hover:text-primary-fixed-dim transition-colors hover:underline" href="#">
+          Careers
+        </a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Script -->
+  <script type="module" src="/main.js"></script>
+</body>
+</html>
